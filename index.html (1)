@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic Tac Toe Star</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: white;
+      text-align: center;
+      background: #001f3f; /* Deep Blue background */
+    }
+
+    .container {
+      margin-top: 100px;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: rgba(20, 20, 20, 0.85);
+      padding: 20px;
+      border-radius: 12px;
+      width: 320px;
+      margin: auto;
+      box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.6);
+    }
+
+    .btn {
+      background: #00bcd4;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      margin: 10px 5px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .btn:disabled {
+      background: gray;
+      cursor: not-allowed;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      width: 160px;
+    }
+
+    .status {
+      margin-top: 20px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Tic Tac Toe Star</h1>
+    <div class="card">
+      <button class="btn" onclick="createRoom()">Create Room</button>
+      <input type="text" id="roomCodeInput" placeholder="Enter room code">
+      <button class="btn" onclick="joinRoom()">Join Room</button>
+
+      <div class="status" id="status">Not connected</div>
+    </div>
+  </div>
+
+  <script>
+    function createRoom() {
+      let roomCode = Math.random().toString(36).substring(2, 7).toUpperCase();
+      document.getElementById("status").innerHTML = 
+        "✅ Room Created<br>Code: <b>" + roomCode + "</b><br>Share with friend!";
+    }
+
+    function joinRoom() {
+      let code = document.getElementById("roomCodeInput").value.trim();
+      if (code === "") {
+        alert("⚠️ Please enter a room code!");
+        return;
+      }
+      document.getElementById("status").innerHTML = 
+        "🔗 Joined Room: <b>" + code + "</b><br>Waiting for other player...";
+    }
+  </script>
+</body>
+</html>
